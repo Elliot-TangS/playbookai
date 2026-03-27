@@ -1,0 +1,38 @@
+
+> playbook-ai@0.1.0 build
+> next build
+
+Γû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 1 errors:
+./src/components/mission-templates/confidence-check-mission.tsx:28:138
+Parsing ecmascript source code failed
+  26 | function getConfidenceResult(correct: boolean, confidence: ConfidenceLevel): ConfidenceResult {
+  27 |   if (correct && confidence === "sure") return { correct, confidence, label: "Mastered", color: "text-emerald-400", description: "You know it and you know you know it." };
+> 28 |   if (correct && confidence === "think_so") return { correct, confidence, label: "Getting there", color: "text-indigo-600, description: "Correct, but you weren't fully confident ΓÇö review to solidify." };
+     |                                                                                                                                          ^^^^^^^
+  29 |   if (correct && confidence === "guessing") return { correct, confidence, label: "Lucky guess", color: "text-amber-400", description: "You got it right, but you were guessing. This concept needs reinforcement." };
+  30 |   if (!correct && confidence === "sure") return { correct, confidence, label: "Overconfident", color: "text-rose-400", description: "You were sure but wrong ΓÇö this is a dangerous blind spot." };
+  31 |   if (!correct && confidence === "think_so") return { correct, confidence, label: "Weak spot", color: "text-red-400", description: "You suspected you might be wrong, and you were. Time to repair." };
+
+Expected ',', got 'ident'
+
+Import traces:
+  Client Component Browser:
+    ./src/components/mission-templates/confidence-check-mission.tsx [Client Component Browser]
+    ./src/components/mission-templates/mission-renderer.tsx [Client Component Browser]
+    ./src/app/world/[worldId]/mission/[missionId]/page.tsx [Client Component Browser]
+    ./src/app/world/[worldId]/mission/[missionId]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/components/mission-templates/confidence-check-mission.tsx [Client Component SSR]
+    ./src/components/mission-templates/mission-renderer.tsx [Client Component SSR]
+    ./src/app/world/[worldId]/mission/[missionId]/page.tsx [Client Component SSR]
+    ./src/app/world/[worldId]/mission/[missionId]/page.tsx [Server Component]
+
+
+    at <unknown> (./src/components/mission-templates/confidence-check-mission.tsx:28:138)
